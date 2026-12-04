@@ -131,6 +131,13 @@ Settings:
   Half-size mode    Downscale retina screenshots 50% before copying
                     to clipboard. Saves ~75% of tokens in AI tools.
                     Original files are never modified.
+
+Troubleshooting:
+  Screenshots stopped copying? macOS's file watcher
+  (fseventsd) can get stuck. Run:
+    sudo killall fseventsd
+  then give it a few minutes. If that doesn't help,
+  restart your Mac.
 EOF
 }
 
@@ -151,6 +158,9 @@ draw_settings() {
   [h] Toggle half-size
   [Enter] Save & exit
   [q] Quit without saving
+
+  Not copying? Run: sudo killall fseventsd
+  and wait a few minutes, or restart your Mac.
 
 EOF
 }

@@ -48,6 +48,16 @@ Toggle it on in the settings screen. When enabled, screenshots are downscaled 50
 
 No apps running in your menu bar. No third-party dependencies. Just native macOS tools.
 
+## Troubleshooting
+
+**Screenshots stopped copying to the clipboard.** The LaunchAgent relies on macOS's file watcher, `fseventsd`, to notice new screenshots. After long uptimes it can get stuck (often using lots of CPU and memory), and then nothing gets copied. Restart it:
+
+```bash
+sudo killall fseventsd
+```
+
+macOS relaunches it right away, but it can take a few minutes before it starts reporting new files again. If that doesn't help, restart your Mac.
+
 ## Requirements
 
 - macOS (tested on Sonoma, should work on Monterey+)
